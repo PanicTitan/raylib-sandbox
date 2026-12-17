@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raylib Web Sandbox</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/ace.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/ext-language_tools.js"></script>
+</head>
+<body>
+
+  <div id="editor-pane">
+    <div id="toolbar">
+      <button id="run-btn">▶ Run</button>
+      <button id="reset-btn" class="secondary">⟲ Reset State</button>
+      <select id="example-select" class="secondary"></select>
+      <span class="shortcut-hint">Ctrl/Cmd + Enter</span>
+      <span id="status">Loading WASM…</span>
+    </div>
+
+    <div id="editor-container">
+      <div id="editor"></div>
+    </div>
+
+    <div id="console-pane">
+      <div id="console-header">
+        <span>CONSOLE OUTPUT</span>
+        <button id="clear-console-btn" class="secondary">Clear</button>
+      </div>
+      <div id="console-logs"></div>
+    </div>
+  </div>
+
+  <div id="canvas-pane">
+    <canvas class="emscripten" id="canvas" width="800" height="450" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+  </div>
+
+  <!-- MODULARIZE=1 exposes createSandboxModule() for main.js -->
+  <script src="sandbox.js"></script>
+  <script src="examples.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
